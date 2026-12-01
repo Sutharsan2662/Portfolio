@@ -1,3 +1,6 @@
 .git
 .github
 README.md
+portfolio
+.venv
+__pycache__

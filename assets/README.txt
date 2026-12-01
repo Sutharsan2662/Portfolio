@@ -1,0 +1,1 @@
+ambient.wav is an original synthesized ambient sound bed generated for this project. No external samples were used. Audio is opt-in. Replace it with your own licensed audio if desired, retaining the filename or changing the HTML source.

@@ -1,0 +1,67 @@
+{
+  "awards": [
+    {
+      "title": "Chess competition",
+      "subtitle": "Recognition photo",
+      "path": "photos/Chess_winning.jpg",
+      "type": "image"
+    },
+    {
+      "title": "Third Prize — Engineering Hackathon",
+      "subtitle": "Denoising algorithm · e-con Systems",
+      "path": "photos/Engineering%20Hackathon.jpg",
+      "type": "image"
+    },
+    {
+      "title": "Extra Mile Award — SRM Technologies",
+      "subtitle": "Recognition for outstanding performance and consistency",
+      "path": "photos/Extra%20Mile%20Award%20-%20SRM.jpg",
+      "type": "image"
+    },
+    {
+      "title": "Extra Mile Award — e-con Systems",
+      "subtitle": "Recognition for excellence at work",
+      "type": "text"
+    },
+    {
+      "title": "Imaging Club Member of the Year 2025",
+      "subtitle": "e-con Systems",
+      "type": "text"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Advanced Learning Algorithms",
+      "subtitle": "DeepLearning.AI & Stanford Online · Coursera · April 2024",
+      "path": "certifications/Coursera_advanced_learning_algorithms.pdf",
+      "type": "pdf",
+      "preview": "assets/certificate-previews/9232e9f8aca908cf.png"
+    },
+    {
+      "title": "Machine Learning with Python: Build Real-World ML Models",
+      "subtitle": "IBM · Coursera · May 2023",
+      "path": "certifications/Coursera_IBM_ML_with_python.pdf",
+      "type": "pdf",
+      "preview": "assets/certificate-previews/e74406b5c13c8511.png"
+    },
+    {
+      "title": "Crash Course on Python",
+      "subtitle": "Google · Coursera · March 2022",
+      "path": "certifications/Coursera_python_crash_course.pdf",
+      "type": "pdf",
+      "preview": "assets/certificate-previews/b6c6a1cd633756df.png"
+    },
+    {
+      "title": "Supervised Machine Learning: Regression and Classification",
+      "subtitle": "DeepLearning.AI & Stanford Online · Coursera · March 2024",
+      "path": "certifications/Coursera_supervised_ML.pdf",
+      "type": "pdf",
+      "preview": "assets/certificate-previews/53a06461822a76bc.png"
+    },
+    {
+      "title": "IITM AIML Course",
+      "subtitle": "2025",
+      "type": "text"
+    }
+  ]
+}

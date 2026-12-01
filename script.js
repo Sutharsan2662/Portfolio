@@ -1,82 +1,44 @@
-(function(){
- var R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.getElementById('theme').onclick=function(){var d=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);R.setAttribute('data-theme',d?'light':'dark')};
-
- /* journey pipeline: many signals converge into one output */
- var c=document.getElementById('noise'),x=c.getContext('2d'),W,H,dpr,mx=-999,my=-999,vis=true,last=0;
- function size(){dpr=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
- function rgb(h){h=h.trim();return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
- function rs(a,al){return'rgba('+a[0]+','+a[1]+','+a[2]+','+al+')'}
- function mix(p,q,t){return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t].map(Math.round)}
- var names=['Physics','Imaging','Machine learning','GenAI'],nu=[.06,.35,.65,.94];
- function xAt(u){return W*(.04+.92*u)}
- function yAt(u,l){return H*.78+H*.04*Math.sin(u*Math.PI*2.2)+(l-1)*H*.09*Math.pow(1-u,1.5)}
- var pk=[];for(var i=0;i<26;i++)pk.push({l:i%3,u:Math.random(),v:.04+Math.random()*.05});
- c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
- new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
- function draw(now){
-  var dt=Math.min(.05,(now-last)/1000||0);last=now;
-  var cs=getComputedStyle(R),A=rgb(cs.getPropertyValue('--accent')),S=rgb(cs.getPropertyValue('--signal')),M=cs.getPropertyValue('--ink-rgb').split(',').map(Number);
-  x.clearRect(0,0,W,H);
-  var g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,rs(M,.22));g.addColorStop(.5,rs(A,.45));g.addColorStop(1,rs(S,.7));
-  x.lineWidth=1.6;x.strokeStyle=g;
-  for(var l=0;l<3;l++){x.beginPath();for(var k=0;k<=70;k++){var u=k/70;x[k?'lineTo':'moveTo'](xAt(u),yAt(u,l))}x.stroke()}
-  pk.forEach(function(p){
-   if(!reduce){p.u+=p.v*dt;if(p.u>1){p.u=0;p.l=Math.floor(Math.random()*3)}}
-   var col=p.u<.5?mix(M,A,p.u*2):mix(A,S,(p.u-.5)*2),r=2.5+p.u*2.5;
-   x.fillStyle=rs(col,.95);x.beginPath();x.arc(xAt(p.u),yAt(p.u,p.l),r,0,7);x.fill();
-  });
-  x.font='500 14px "Bricolage Grotesque",sans-serif';x.textAlign='center';
-  nu.forEach(function(u,k){
-   var X=xAt(u),Y=yAt(u,1),near=Math.hypot(mx-X,my-Y)<90,pulse=reduce?.4:.5+.5*Math.sin(now/600+k*1.4),col=mix(A,S,k/3);
-   x.fillStyle=rs(col,.18+.25*pulse+(near?.3:0));x.beginPath();x.arc(X,Y,16+6*pulse+(near?6:0),0,7);x.fill();
-   x.fillStyle=rs(col,1);x.beginPath();x.arc(X,Y,7,0,7);x.fill();
-   x.fillStyle=rs(M,.75);x.fillText(names[k],X,Y+34);
-  });
- }
- function loop(now){if(vis)draw(now);requestAnimationFrame(loop)}
- size();addEventListener('resize',function(){size();if(reduce)draw(0)});
- if(reduce)draw(0);else requestAnimationFrame(loop);
-
- /* reveals and chapter dots */
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
- document.querySelectorAll('.ch,.rv').forEach(function(el){io.observe(el)});
-
- /* counters */
- var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
-  var b=e.target,n=+b.dataset.n,s=b.dataset.suf||'',st=performance.now();
-  (function s2(now){var p=reduce?1:Math.min(1,(now-st)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(s2)})(st)})},{threshold:.6});
- document.querySelectorAll('[data-n]').forEach(function(b){co.observe(b)});
-
- /* scroll progress, spine fill, active nav */
- var bar=document.getElementById('bar'),fill=document.getElementById('fill'),sp=document.getElementById('spine'),links=[].slice.call(document.querySelectorAll('nav a[data-s]'));
- var secs=links.map(function(a){return document.getElementById(a.dataset.s)});
- function onScroll(){
-  var h=R.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
-  var r=sp.getBoundingClientRect(),p=(innerHeight*.6-r.top);fill.style.height=Math.max(0,Math.min(r.height,p))+'px';
-  var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
-  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
- }
- addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
- /* growth HUD, avatar, marquee, resume */
- var av=document.getElementById('av'),ht=document.getElementById('hudt'),hn=document.getElementById('hudn');
- function grow(){
-  var r=sp.getBoundingClientRect(),prog=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));
-  av.style.top=fill.style.height||'0px';av.style.setProperty('--s',(.7+.55*prog).toFixed(2));
-  var chs=[].slice.call(document.querySelectorAll('.ch')),cur=chs[0];
-  chs.forEach(function(c){if(c.getBoundingClientRect().top<innerHeight*.55)cur=c});
-  ht.textContent=cur.dataset.stage;hn.textContent=document.querySelectorAll('.ch.in .skl li').length;
- }
- addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow);grow();
- document.querySelectorAll('.mq .tr').forEach(function(t){t.innerHTML+=t.innerHTML});
- var rm=document.getElementById('rm'),rf=document.getElementById('rf'),rurl='';
- function openR(){
-  if(!rurl){rurl='resume.pdf';rf.src=rurl;document.getElementById('rdl').href=rurl}
-  rm.hidden=false;document.getElementById('rx').focus();
- }
- function closeR(){rm.hidden=true}
- document.getElementById('resumeBtn').onclick=openR;document.getElementById('rx').onclick=closeR;
- rm.addEventListener('click',function(e){if(e.target===rm)closeR()});
- addEventListener('keydown',function(e){if(e.key==='Escape')closeR()});
+(() => {
+'use strict';
+const $ = (s, root=document) => root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const body=document.body, doc=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let motionPaused=reduced.matches;
+$('#year').textContent=new Date().getFullYear();
+const theme=$('#themeToggle');
+function setTheme(dark){body.classList.toggle('dark',dark);theme.setAttribute('aria-pressed',String(dark));theme.textContent=dark?'Light':'Dark';$('meta[name="theme-color"]').content=dark?'#0a1016':'#f6f2ea';}
+let dark=false;try{dark=localStorage.getItem('portfolio-theme')==='dark'}catch{}setTheme(dark);
+theme.onclick=()=>{setTheme(!body.classList.contains('dark'));try{localStorage.setItem('portfolio-theme',body.classList.contains('dark')?'dark':'light')}catch{}};
+const motion=$('#motionToggle');function setMotion(v){motionPaused=v;body.classList.toggle('motion-paused',v);motion.textContent=v?'Resume motion':'Pause motion';motion.setAttribute('aria-pressed',String(v));}
+setMotion(motionPaused);motion.onclick=()=>setMotion(!motionPaused);reduced.addEventListener('change',e=>setMotion(e.matches));
+const audio=$('#ambient'), sound=$('#soundToggle');audio.volume=.23;sound.onclick=async()=>{if(audio.paused){try{await audio.play();sound.setAttribute('aria-pressed','true');sound.textContent='♫ on'}catch{sound.textContent='Unavailable'}}else{audio.pause();sound.setAttribute('aria-pressed','false');sound.textContent='♫'}};
+const scenes=$$('.scene'), milestones=$$('.milestone'), walker=$('#walker'), fill=$('#pipelineFill'), line=$('.pipeline-line'), visual=$('.pipeline-visual'), sticky=$('.pipeline-sticky'), nav=$('.nav');
+const labels=['Student · Camera','Physics student · Books','Imaging engineer · Sensor','ISP engineer · Calibration','ML developer · Code','GenAI engineer · Intelligence'];
+const characterURLs=Array.from({length:6},(_,i)=>`assets/characters/stage-${i+1}.svg`);
+const chars=Promise.all(characterURLs.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.text()})));
+let active=0, loaded=[], walkingTimer, navLock=false, lastTarget=null, clickTimer, frameQueued=false;
+function putCharacter(index){if(!loaded[index])return;walker.innerHTML=loaded[index];}
+function metrics(){const navH=nav.getBoundingClientRect().height, stickyH=sticky.getBoundingClientRect().height;doc.style.setProperty('--nav-height',`${navH}px`);doc.style.setProperty('--timeline-height',`${stickyH}px`);return navH+(getComputedStyle(sticky).position==='sticky'?stickyH:0)+18;}
+function place(){const vr=visual.getBoundingClientRect(), nodes=milestones.map(m=>m.querySelector('.num').getBoundingClientRect());const start=nodes[0].left+nodes[0].width/2-vr.left;const end=nodes.at(-1).left+nodes.at(-1).width/2-vr.left;const x=nodes[active].left+nodes[active].width/2-vr.left;line.style.left=`${start}px`;line.style.width=`${end-start}px`;line.style.top=`${nodes[0].top+nodes[0].height/2-vr.top-line.offsetHeight/2}px`;walker.style.left=`${x}px`;fill.style.width=`${Math.max(0,x-start)}px`;}
+function setActive(i){i=Math.max(0,Math.min(scenes.length-1,i));const changed=i!==active;active=i;milestones.forEach((m,j)=>{m.classList.toggle('active',j===i);m.classList.toggle('passed',j<i);if(j===i)m.setAttribute('aria-current','step');else m.removeAttribute('aria-current')});scenes.forEach((s,j)=>s.classList.toggle('active',j===i));$('#storyBubble').textContent=labels[i];$('#stepCount').textContent=`${String(i+1).padStart(2,'0')} / 06`;if(changed){putCharacter(i);walker.classList.add('walking');clearTimeout(walkingTimer);walkingTimer=setTimeout(()=>walker.classList.remove('walking'),600);}place();}
+chars.then(results=>{loaded=results;putCharacter(active);place()}).catch(()=>{});
+function update(){frameQueued=false;const max=doc.scrollHeight-innerHeight;$('#progressBar').style.width=`${max>0?Math.max(0,Math.min(1,scrollY/max))*100:0}%`;nav.classList.toggle('scrolled',scrollY>8);if(navLock)return;const boundary=metrics()+Math.min(100,innerHeight*.14);let i=0;scenes.forEach((s,j)=>{if(s.getBoundingClientRect().top<=boundary)i=j});if(i!==active)setActive(i);}
+function queue(){if(!frameQueued){frameQueued=true;requestAnimationFrame(update)}}
+addEventListener('scroll',queue,{passive:true});
+function go(i, smooth=true){clearTimeout(clickTimer);navLock=true;lastTarget=i;setActive(i);const target=scenes[i];const y=target.getBoundingClientRect().top+scrollY-metrics();window.scrollTo({top:Math.max(0,y),behavior:smooth&&!motionPaused?'smooth':'instant'});const settle=()=>{const error=target.getBoundingClientRect().top-metrics();if(Math.abs(error)>3)window.scrollBy({top:error,behavior:'instant'});navLock=false;lastTarget=null;setActive(i);};clickTimer=setTimeout(settle,smooth&&!motionPaused?720:40);}
+milestones.forEach((m,i)=>m.onclick=()=>go(i));
+function cancelNavigation(){if(navLock){clearTimeout(clickTimer);navLock=false;lastTarget=null;queue()}}
+addEventListener('wheel',cancelNavigation,{passive:true});addEventListener('touchstart',cancelNavigation,{passive:true});addEventListener('keydown',e=>{if(['PageUp','PageDown','ArrowUp','ArrowDown','Home','End',' '].includes(e.key)&&e.target===body)cancelNavigation()});
+new ResizeObserver(()=>{metrics();place();if(!navLock)queue()}).observe(sticky);addEventListener('resize',()=>{metrics();place();queue()});metrics();setActive(0);update();
+// Two compact marquees. Duplicate groups are hidden from screen readers.
+const logos=[['ollama','Ollama'],['openai','OpenAI'],['streamlit','Streamlit'],['opencv','OpenCV'],['langchain','LangChain'],['huggingface','Hugging Face'],['python','Python'],['numpy','NumPy'],['pandas','Pandas'],['c','C'],['docker','Docker'],['githubactions','GitHub Actions'],['render','Render'],['github','GitHub'],['amazonwebservices','AWS']];
+for(const [id,items] of [['#logoTrackA',logos],['#logoTrackB',[...logos].reverse()]]){const track=$(id);for(let copy=0;copy<2;copy++){for(const [slug,title] of items){const e=document.createElement('div');e.className='logo-pill';if(copy)e.setAttribute('aria-hidden','true');const img=new Image();img.src=`assets/logos/${slug}.svg`;img.alt='';const text=document.createElement('span');text.textContent=title;e.append(img,text);track.append(e)}}}
+const viewer=$('#credentialViewer');$('#viewerClose').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+function view(item){if(!item.path)return;const preview=item.preview||(item.type==='image'?item.path:null);if(!preview){window.open(item.path,'_blank','noopener');return}$('#viewerTitle').textContent=item.title;$('#viewerImage').src=preview;$('#viewerImage').alt=item.title;$('#viewerLink').href=item.path;viewer.showModal();}
+function deck(root,items,kind){if(!items.length){root.hidden=true;return}const cert=kind==='Certifications';root.innerHTML=`<div class="deck-heading"><h3>${kind}</h3><span class="eyebrow">${cert?'COURSES & CREDENTIALS':'ACHIEVEMENTS'}</span></div><div class="deck-layout"><div class="deck-stack"></div><div class="deck-details"><span class="deck-badge">${cert?'◇ Certificate':'✦ Recognition'}</span><div class="deck-count"></div><h4 class="deck-title"></h4><div class="deck-rule"></div><p class="deck-desc"></p><a class="deck-open" target="_blank" rel="noopener">${cert?'Open original certificate':'View original photo'} ↗</a><div class="deck-controls"><button type="button" class="deck-button prev" aria-label="Previous ${cert?'certificate':'award'}">‹</button><button type="button" class="deck-button next" aria-label="Next ${cert?'certificate':'award'}">›</button><button type="button" class="deck-button deck-pause" aria-pressed="false">Pause</button><div class="deck-dots"></div></div></div></div>`;
+const stack=$('.deck-stack',root), dots=$('.deck-dots',root);let current=0,paused=false,hovered=false,focused=false,visible=false,last=performance.now();
+const cards=items.map((item,i)=>{const card=document.createElement('button');card.type='button';card.className=`deck-card ${cert?'cert':''}`;card.setAttribute('aria-label',`View ${item.title}`);const preview=item.preview||(item.type==='image'?item.path:null);if(preview){const image=new Image();image.src=preview;image.alt=item.title;image.decoding='async';card.append(image)}else{const el=document.createElement('div');el.className='text-credential';const seal=document.createElement('span');seal.className='seal';seal.textContent=cert?'◇':'✦';const name=document.createElement('strong');name.textContent=item.title;const small=document.createElement('small');small.textContent=item.path?'Open original document':'Recorded credential · No image supplied';el.append(seal,name,small);card.append(el)}card.onclick=()=>view(item);stack.append(card);const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',`Show ${item.title}`);dot.onclick=()=>set(i);dots.append(dot);return card});
+function set(i){current=(i+items.length)%items.length;const item=items[current];cards.forEach((card,j)=>{const distance=(j-current+items.length)%items.length;card.className=`deck-card ${cert?'cert':''} ${distance<4?'layer-'+distance:'layer-hidden'}`;card.tabIndex=distance===0&&item.path?0:-1;card.setAttribute('aria-hidden',String(distance!==0));card.disabled=distance!==0||!item.path;dots.children[j].setAttribute('aria-current',String(j===current))});$('.deck-count',root).textContent=`${String(current+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;$('.deck-title',root).textContent=item.title;$('.deck-desc',root).textContent=item.subtitle|| (cert?'Completed course':'Recognition milestone');const link=$('.deck-open',root);link.hidden=!item.path;if(item.path)link.href=item.path;else link.removeAttribute('href');last=performance.now();}
+$('.prev',root).onclick=()=>set(current-1);$('.next',root).onclick=()=>set(current+1);const pause=$('.deck-pause',root);pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused));last=performance.now()};root.addEventListener('mouseenter',()=>hovered=true);root.addEventListener('mouseleave',()=>{hovered=false;last=performance.now()});root.addEventListener('focusin',()=>focused=true);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focused=false;last=performance.now()}});new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=performance.now()},{threshold:.2}).observe(root);set(0);if(items.length>1)setInterval(()=>{if(!paused&&!hovered&&!focused&&!motionPaused&&visible&&!viewer.open&&!document.hidden&&performance.now()-last>=5200)set(current+1)},250);}
+fetch('assets.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Manifest not found');return r.json()}).then(data=>{deck($('#awardDeck'),data.awards||[],'Awards & recognition');deck($('#certDeck'),data.certifications||[],'Certifications')}).catch(()=>{$('#awardDeck').textContent='Recognition assets unavailable. Run tools/generate_assets.py.'});
 })();

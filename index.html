@@ -1,128 +1,180 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sutharsan C – From light to language</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f6f2ea" name="theme-color"/>
+<meta content="Sutharsan C — GenAI Engineer portfolio. A cinematic journey from images and imaging to computer vision and Generative AI." name="description"/>
+<title>Sutharsan C — From Seeing to Thinking</title>
+<link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
-<div id="bar"></div>
-<nav aria-label="Main"><div class="wrap">
- <a href="#top" data-s="top">Start</a><a href="#story" data-s="story">Story</a><a href="#projects" data-s="projects">Projects</a><a href="#skills" data-s="skills">Toolkit</a><a href="#awards" data-s="awards">Recognition</a><a href="#contact" data-s="contact">Contact</a>
- <span class="sp"></span><button class="btn main sm" id="resumeBtn" type="button">Resume</button><button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
-</div></nav>
-
-<header class="hero" id="top">
- <canvas id="noise" aria-hidden="true"></canvas>
- <div class="wrap">
-  <div>
-   <h1>Sutharsan C</h1>
-   <div class="tag">From measuring light to building with language.</div>
-   <p>AI/ML Engineer in Chennai. I spent four years making camera images cleaner and measurable, and now I build Generative AI and RAG applications that run on local hardware.</p>
-   <div class="btns"><a class="btn main" href="#story">Read the story</a><a class="btn" href="https://github.com/Sutharsan2662" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/sutharsan-c-004aaa219/" target="_blank" rel="noopener">LinkedIn</a></div>
-  </div>
-  <div class="photo me" id="profilePhoto" role="img" aria-label="Profile photo placeholder">Profile photo goes here</div>
- </div>
- <div class="scroll" aria-hidden="true">Scroll ↓</div>
-</header>
-
-<div class="hb"><div class="wrap">
- <h2>Awards and certifications</h2>
- <ul><li class="aw" style="animation-delay:.05s">🏆 Third Prize, Engineering Hackathon (denoising algorithm)</li><li class="aw" style="animation-delay:.15s">⭐ Extra Mile Award, SRM Technologies</li><li class="aw" style="animation-delay:.25s">⭐ Extra Mile Award, e-con Systems</li><li class="aw" style="animation-delay:.35s">🎖 Imaging Club Member of the Year 2025</li></ul>
- <ul><li style="animation-delay:.45s">🎓 IITM AIML Course, Guvi (2025)</li><li style="animation-delay:.55s">🎓 DeepLearning.AI: Advanced Learning Algorithms (2024)</li><li style="animation-delay:.65s">🎓 DeepLearning.AI: Supervised ML (2024)</li><li style="animation-delay:.75s">🎓 IBM: Machine Learning in Python (2023)</li></ul>
-</div></div>
-
-<div class="stats"><div class="wrap">
- <div class="stat"><b data-n="4" data-suf="+">0</b><span>years in imaging and AI</span></div>
- <div class="stat"><b data-n="3">0</b><span>GenAI projects shipped</span></div>
- <div class="stat"><b data-n="4">0</b><span>awards and honours</span></div>
- <div class="stat"><b data-n="4">0</b><span>ML certifications</span></div>
-</div></div>
-
-<main>
-<div class="story wrap" id="story">
- <h2 class="big">From a curious physics student to a GenAI engineer.</h2>
- <p class="lead">Follow the figure down the path: it grows with every stage, and each stage unlocks new skills.</p>
- <div class="hud" aria-live="polite"><span>Stage: <b id="hudt">The Learner</b></span><span>Skills unlocked: <b id="hudn">0</b></span></div>
- <div class="spine" id="spine"><div class="fill" id="fill"></div>
- <div class="av" id="av" aria-hidden="true"><svg viewBox="0 0 40 56"><circle cx="20" cy="11" r="9" fill="currentColor"/><path d="M4 56c0-16 7-26 16-26s16 10 16 26z" fill="currentColor"/></svg></div>
-  <article class="ch" data-stage="The Learner"><div class="yr">2017<small>to 2022</small></div><div class="body">
-   <span class="lvl rv">Level 1 · The Learner</span>
-   <h3 class="rv">Physics foundations</h3><div class="org rv">SRMIST and University of Madras</div>
-   <p class="rv">I started with first principles: B.Sc. Physics at SRMIST (CGPA 9.1), then M.Sc. Physics at the University of Madras, Guindy (CGPA 7.9). Optics, measurement and data became the base for everything after.</p>
-   <div class="skl-t rv">Skills unlocked</div><ul class="chips skl rv"><li>Physics</li><li>Python</li><li>Data analysis</li><li>Measurement</li></ul>
-  </div></article>
-  <article class="ch" data-stage="The Imaging Engineer"><div class="yr">2022<small>to 2026</small></div><div class="body">
-   <span class="lvl rv">Level 2 · The Imaging Engineer</span>
-   <h3 class="rv">Making cameras measurable</h3><div class="org rv">Test Engineer, Imaging · e-con Systems</div>
-   <p class="rv">I built Python and OpenCV workflows to characterize cameras and validate vision pipelines, then tuned the ISP to turn measurements into better images.</p><div class="hl rv"><b>Highlights:</b> Third Prize in the Engineering Hackathon for a denoising algorithm, an Extra Mile Award, and Imaging Club Member of the Year 2025.</div>
-   <div class="skl-t rv">Skills unlocked</div><ul class="chips skl rv"><li>OpenCV</li><li>MTF / SNR / HDR</li><li>ISP tuning</li><li>Camera calibration</li><li>Imatest</li><li>EMVA 1288</li><li>Image quality analysis</li></ul>
-  </div></article>
-  <article class="ch" data-stage="The ML Builder"><div class="yr">2023<small>to 2025</small></div><div class="body">
-   <span class="lvl rv">Level 3 · The ML Builder</span>
-   <h3 class="rv">The pivot to AI</h3><div class="org rv">Certifications and self-driven projects</div>
-   <p class="rv">Alongside imaging work I studied machine learning properly through IBM, DeepLearning.AI and the IITM AIML course, and applied it in hands-on builds.</p>
-   <div class="skl-t rv">Skills unlocked</div><ul class="chips skl rv"><li>Machine learning</li><li>Classification</li><li>Gradient boosting</li><li>Feature engineering</li><li>EDA</li><li>Streamlit</li></ul>
-  </div></article>
-  <article class="ch" data-stage="The GenAI Engineer"><div class="yr">2026<small>now</small></div><div class="body">
-   <span class="lvl rv">Level 4 · The GenAI Engineer</span>
-   <h3 class="rv">GenAI in production</h3><div class="org rv">Senior Programmer, GenAI Developer · SRM Technologies</div>
-   <p class="rv">I build LLM-powered applications that automate engineering workflows such as QAC and Polyspace testing, and enterprise knowledge apps that make information easier to reach. Earned an Extra Mile Award here.</p>
-   <div class="skl-t rv">Skills unlocked</div><ul class="chips skl rv"><li>LLMs</li><li>RAG</li><li>LangChain</li><li>LlamaIndex</li><li>Ollama</li><li>FAISS / Qdrant</li><li>Docker</li><li>CI/CD</li><li>RAGAS</li></ul>
-  </div></article>
- </div>
+<div class="progress"><span id="progressBar"></span></div>
+<nav class="nav">
+<a class="brand" href="#top">SC<span>.</span></a>
+<div class="nav-links">
+<a href="#journey">Journey</a>
+<a href="#tools">Tools</a>
+<a href="#recognition">Recognition</a>
+<a href="#work">Work</a>
 </div>
+<div class="nav-actions"><button aria-label="Toggle ambient sound" aria-pressed="false" class="theme-toggle" id="soundToggle" type="button">♫</button><button aria-label="Pause or resume animations" aria-pressed="false" class="theme-toggle" id="motionToggle" type="button">Pause motion</button>
+<button aria-pressed="false" class="theme-toggle" id="themeToggle" type="button">Theme</button>
+<a class="resume-btn" href="resume.pdf" rel="noopener" target="_blank">Resume ↗</a>
+</div>
+</nav>
+<header class="hero" id="top">
+<div aria-hidden="true" class="hero-photo"></div>
+<div aria-hidden="true" class="hero-fade"></div>
+<div class="hero-content">
+<div class="eyebrow">SUTHARSAN C</div>
+<h1>GenAI Engineer</h1>
+<p class="hero-tag">From seeing to thinking.</p>
 
-<section class="blk" id="projects"><div class="wrap">
- <h2>What I built along the way</h2>
- <p class="lead" style="margin:0">Three projects, one thread: useful AI that respects privacy and runs where the data lives.</p>
- <div class="projects">
-  <article class="proj rv"><div class="n">1</div><div>
-   <h3>Offline Japanese–English Translation App</h3>
-   <ul><li>Runs entirely offline, with no data sent to external services.</li><li>Local LLM through Ollama, with inference parameters tuned to the machine.</li><li>Translates text, images, documents, scanned PDFs and Excel sheets both ways, keeping the original structure.</li></ul>
-   <ul class="chips"><li>Ollama</li><li>llama-cpp</li><li>Prompt Engineering</li></ul>
-   <a href="https://github.com/Sutharsan2662/TranslateIQ" target="_blank" rel="noopener">View on GitHub</a></div></article>
-  <article class="proj rv"><div class="n">2</div><div>
-   <h3>RAG Q&amp;A with CI/CD</h3>
-   <ul><li>Answers questions from user-uploaded documents with context-aware responses.</li><li>Semantic search with Hugging Face embeddings, deployed live with a CI/CD pipeline.</li></ul>
-   <ul class="chips"><li>FAISS</li><li>LangChain</li><li>OpenAI</li><li>Streamlit</li></ul>
-   <a href="https://github.com/Sutharsan2662/rag-qa-cicd" target="_blank" rel="noopener">View on GitHub</a></div></article>
-  <article class="proj rv"><div class="n">3</div><div>
-   <h3>Multi-Step Reasoning Agent</h3>
-   <ul><li>Plan–Execute–Verify workflow on Mistral 7B via Ollama.</li><li>Interactive chat with built-in evaluation on local test cases, fully local.</li></ul>
-   <ul class="chips"><li>LangChain</li><li>Mistral 7B</li><li>Ollama</li><li>Streamlit</li></ul>
-   <a href="https://github.com/Sutharsan2662/EverQuint/tree/main/task_4" target="_blank" rel="noopener">View on GitHub</a></div></article>
- </div>
-</div></section>
+<div class="hero-actions">
+<a class="button primary" href="#journey">Start the journey</a>
+<a class="button ghost" href="https://github.com/Sutharsan2662" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</div>
+<div class="hero-mini">
 
-<section class="blk" id="skills"><div class="wrap">
- <h2>The tools I work with</h2>
- <p class="lead" style="margin:0">Hover to pause.</p>
-<div class="mq "><ul class="tr" style="margin:0;padding:0;display:flex"><li>LangChain</li><li>LlamaIndex</li><li>LangSmith</li><li>Hugging Face</li><li>Ollama</li><li>llama-cpp</li><li>FAISS</li><li>Qdrant</li><li>RAGAS</li><li>LLM as judge</li><li>Reranking</li><li>Streamlit</li></ul></div><div class="mq rev"><ul class="tr" style="margin:0;padding:0;display:flex"><li>Python</li><li>NumPy</li><li>Pandas</li><li>OpenCV</li><li>SQL</li><li>C</li><li>Docker</li><li>GitHub Actions</li><li>GHCR</li><li>Render</li><li>AWS</li><li>Power BI</li></ul></div><div class="mq fast"><ul class="tr" style="margin:0;padding:0;display:flex"><li>Imatest</li><li>EMVA 1288</li><li>ISP tuning</li><li>AE / AWB / AF</li><li>MTF</li><li>SNR</li><li>HDR</li><li>Camera calibration</li><li>Gradient boosting</li><li>Feature engineering</li><li>EDA</li></ul></div>
-</div></section>
+<span>SCROLL ↓</span>
+</div>
+</header>
+<main>
+<section class="journey-intro" id="journey">
+<div class="wrap">
+<div class="eyebrow">CAREER JOURNEY</div>
+<h2>A journey from light to language.</h2>
 
-<section class="blk" id="awards"><div class="wrap">
- <h2>Recognition</h2>
- <div class="awards">
-  <article class="award rv"><div class="photo" role="img" aria-label="Award photo placeholder">Photo</div><h3>Third Prize, Engineering Hackathon</h3><p>For a denoising algorithm. e-con Systems Pvt Ltd</p></article>
-  <article class="award rv"><div class="photo" role="img" aria-label="Award photo placeholder">Photo</div><h3>Extra Mile Award</h3><p>For excellence at work. e-con Systems Pvt Ltd</p></article>
-  <article class="award rv"><div class="photo" role="img" aria-label="Award photo placeholder">Photo</div><h3>Extra Mile Award</h3><p>For excellence at work. SRM Technologies</p></article>
-  <article class="award rv"><div class="photo" role="img" aria-label="Award photo placeholder">Photo</div><h3>Imaging Club Member of the Year 2025</h3><p>e-con Systems Pvt Ltd</p></article>
- </div>
-</div></section>
+</div>
+</section>
+<section class="pipeline-shell">
+<div class="pipeline-sticky"><div class="pipeline"><div class="pipeline-heading"><span class="eyebrow">THE JOURNEY</span><span id="storyBubble">Photographer in the making</span><span id="stepCount">01 / 06</span></div><div class="pipeline-visual"><div aria-hidden="true" class="walker" id="walker"></div><div class="pipeline-line"><span class="pipeline-fill" id="pipelineFill"></span></div><div class="milestones"><button class="milestone active" data-target="scene-1" type="button"><span class="num">01</span><span class="name">Curiosity</span><small>2017</small></button><button class="milestone" data-target="scene-2" type="button"><span class="num">02</span><span class="name">Physics</span><small>2020</small></button><button class="milestone" data-target="scene-3" type="button"><span class="num">03</span><span class="name">Imaging</span><small>2022</small></button><button class="milestone" data-target="scene-4" type="button"><span class="num">04</span><span class="name">ISP</span><small>2022–26</small></button><button class="milestone" data-target="scene-5" type="button"><span class="num">05</span><span class="name">ML / Vision</span><small>2023–26</small></button><button class="milestone" data-target="scene-6" type="button"><span class="num">06</span><span class="name">GenAI</span><small>2026–now</small></button></div></div></div></div>
+<div class="scene-list">
+<article class="scene active" data-index="0" data-label="Curiosity begins with images." id="scene-1">
+<div class="scene-copy">
+<div class="eyebrow">01 · THE FIRST FRAME</div>
+<h3>Before engineering,<br/><em>there was curiosity.</em></h3>
+<p>Photography and videography were the starting point. The habit of observing light, framing and details was the first step in this journey.</p>
+<div class="mini-tags"><span>Photography</span><span>Videography</span><span>Visual curiosity</span></div>
+</div>
+<div class="scene-art blend illustration"><img alt="" loading="lazy" src="assets/scenes/first-frame.svg"/></div>
+</article>
+<article class="scene" data-index="1" data-label="Physics gives the foundation." id="scene-2">
+<div class="scene-copy">
+<div class="eyebrow">02 · THE SCIENCE OF LIGHT</div>
+<h3>Learning how light,<br/><em>optics and measurement work.</em></h3>
+<p>B.Sc. Physics at SRMIST (2017–2020) and M.Sc. Physics at the University of Madras (2020–2022) connected images with optics, measurement and the science of light.</p>
+<div class="mini-tags"><span>B.Sc. Physics</span><span>M.Sc. Physics</span><span>Optics</span></div>
+</div>
+<div class="scene-art blend illustration"><img alt="" loading="lazy" src="assets/scenes/science-light.svg"/></div>
+</article>
+<article class="scene" data-index="2" data-label="Industry begins with imaging." id="scene-3">
+<div class="scene-copy">
+<div class="eyebrow">03 · ENTERING INDUSTRY</div>
+<h3>From interest in cameras<br/><em>to working in imaging.</em></h3>
+<p>Test Engineer – Imaging at e-con Systems (July 2022–March 2026). Camera validation and Python/OpenCV image quality analysis turned curiosity into engineering practice.</p>
+<div class="mini-tags"><span>e-con Systems</span><span>Python</span><span>OpenCV</span><span>Imatest</span></div>
+</div>
+<div class="scene-art blend photo-art">
+<img alt="Close-up artistic image of a camera sensor" src="assets/stages/imaging-sensor.webp"/>
+</div>
+</article>
+<article class="scene" data-index="3" data-label="Deep dive into ISP and calibration." id="scene-4">
+<div class="scene-copy">
+<div class="eyebrow">04 · INSIDE THE CAMERA</div>
+<h3>Understanding how raw pixels<br/><em>become usable images.</em></h3>
+<p>Calibration and ISP tuning brought deeper understanding of how cameras work: raw capture, colour correction, noise, MTF, SNR, HDR and 3A behaviour.</p>
+<div class="mini-tags"><span>ISP tuning</span><span>Calibration</span><span>MTF / SNR / HDR</span><span>3A</span></div>
+</div>
+<div class="scene-art blend illustration"><img alt="" loading="lazy" src="assets/scenes/isp-flow.svg"/></div>
+</article>
+<article class="scene" data-index="4" data-label="Vision and ML grow on top of imaging." id="scene-5">
+<div class="scene-copy">
+<div class="eyebrow">05 · ML / VISION</div>
+<h3>From capturing images<br/><em>to teaching machines to see.</em></h3>
+<p>Imaging naturally led to computer vision and machine learning. The focus shifted from how images are made to how patterns are detected, analysed and learned.</p>
+<div class="mini-tags"><span>Machine learning</span><span>Computer vision</span><span>ResNet18</span><span>YOLOv8</span></div>
+</div>
+<div class="scene-art blend illustration"><img alt="" loading="lazy" src="assets/scenes/machine-vision.svg"/></div>
+</article>
+<article class="scene" data-index="5" data-label="Now the journey is Generative AI." id="scene-6">
+<div class="scene-copy">
+<div class="eyebrow">06 · THE GENERATIVE ERA</div>
+<h3>From teaching machines to see<br/><em>to building systems that think.</em></h3>
+<p>Senior Programmer – GenAI Developer at SRM Technologies (March 2026–present). Building RAG applications, local LLMs, reasoning agents and engineering workflow automation.</p>
+<div class="mini-tags"><span>GenAI</span><span>RAG</span><span>LLMs</span><span>Automation</span></div>
+</div>
+<div class="scene-art blend photo-art">
+<img alt="Abstract visual connecting optical projection and intelligence" src="assets/stages/genai-vision.webp"/>
+</div>
+</article>
+</div>
+</section>
+<section class="tools-section" id="tools">
+<div class="wrap tight">
+<div class="eyebrow">TECHNOLOGY STACK</div>
+<div class="section-head compact">
+<h2>Tools in motion.</h2>
+
+</div>
+</div>
+<div class="logo-marquee">
+<div class="logo-track row-left" id="logoTrackA"></div>
+</div>
+<div class="logo-marquee reverse">
+<div class="logo-track row-right" id="logoTrackB"></div>
+</div>
+</section>
+<section class="recognition-section" id="recognition"><div class="wrap"><div class="eyebrow">MILESTONES</div><h2>Recognition <em>&amp; learning.</em></h2><div aria-label="Awards and recognition" class="credential-deck" id="awardDeck"></div><div aria-label="Certifications" class="credential-deck" id="certDeck"></div><noscript>Original award photos and certificates are included in the portfolio files.</noscript></div></section>
+<section class="work-section" id="work">
+<div class="wrap">
+<div class="eyebrow">SELECTED BUILDS</div>
+<div class="section-head">
+<h2>Ideas made real.</h2>
+<p>Three projects across local inference, retrieval and reasoning.</p>
+</div>
+<div class="project-grid">
+<article class="project-card">
+<div class="project-mark">01</div>
+<h3>Offline Japanese–English Translation</h3>
+<p>Local-first translation for text, images and documents using privacy-focused model inference.</p>
+<div class="mini-tags"><span>Ollama</span><span>Python</span><span>Docs</span></div>
+<a class="project-link" href="https://github.com/Sutharsan2662/TranslateIQ" rel="noopener" target="_blank">Explore project ↗</a></article>
+<article class="project-card">
+<div class="project-mark">02</div>
+<h3>Document Q&amp;A with RAG</h3>
+<p>Question answering grounded on uploaded documents using retrieval, embeddings and semantic search.</p>
+<div class="mini-tags"><span>RAG</span><span>FAISS</span><span>Streamlit</span></div>
+<a class="project-link" href="https://github.com/Sutharsan2662/rag-qa-cicd" rel="noopener" target="_blank">Explore project ↗</a></article>
+<article class="project-card">
+<div class="project-mark">03</div>
+<h3>Multi-Step Reasoning Agent</h3>
+<p>A Plan–Execute–Verify workflow using local models and structured evaluation.</p>
+<div class="mini-tags"><span>Agents</span><span>Mistral</span><span>Evaluation</span></div>
+<a class="project-link" href="https://github.com/Sutharsan2662/EverQuint/tree/main/task_4" rel="noopener" target="_blank">Explore project ↗</a></article>
+</div>
+</div>
+</section>
+<section class="closing">
+<div class="wrap tight">
+<div class="eyebrow">NEXT CHAPTER</div>
+<h2>Still evolving.</h2>
+<p>Now building toward multimodal systems that connect vision, language and reasoning.</p>
+<div class="hero-actions">
+<a class="button primary" href="https://www.linkedin.com/in/sutharsan-c-004aaa219/" rel="noopener" target="_blank">LinkedIn ↗</a>
+<a class="button ghost" href="resume.pdf" rel="noopener" target="_blank">Resume ↗</a>
+</div>
+</div>
+</section>
 </main>
-
-<footer id="contact"><div class="wrap">
- <h2>Next chapter: let’s build something.</h2>
- <p>Find me on <a href="https://www.linkedin.com/in/sutharsan-c-004aaa219/" target="_blank" rel="noopener">LinkedIn</a> or browse my code on <a href="https://github.com/Sutharsan2662" target="_blank" rel="noopener">GitHub</a>.</p>
-</div></footer>
-
-<div class="modal" id="rm" hidden role="dialog" aria-modal="true" aria-label="Resume"><div class="mbox">
- <div class="mh"><span>Resume</span><span class="sp"></span><a class="btn sm" id="rdl" download="Sutharsan_C_Resume.pdf" href="#">Download</a><button class="btn sm" id="rx" type="button">Close</button></div>
- <iframe id="rf" title="Resume PDF"></iframe>
-</div></div>
-<script src="script.js" defer></script>
-</body>
+<footer class="footer">
+<a class="brand" href="#top">SC<span>.</span></a>
+<span>Built with curiosity</span>
+<span>© <span id="year"></span> Sutharsan C</span>
+</footer>
+<script defer="" src="script.js"></script>
+<audio id="ambient" loop="" preload="none" src="assets/ambient.wav"></audio><dialog aria-label="Credential preview" id="credentialViewer"><div class="viewer-top"><strong id="viewerTitle"></strong><button aria-label="Close preview" id="viewerClose" type="button">×</button></div><img alt="" id="viewerImage"/><a id="viewerLink" rel="noopener" target="_blank">Open original ↗</a></dialog></body>
 </html>
