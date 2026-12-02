@@ -7,10 +7,10 @@
 <meta content="#f6f2ea" name="theme-color"/>
 <meta content="SutharsanC — GenAI Engineer portfolio. A cinematic journey from images and imaging to computer vision and Generative AI." name="description"/>
 <title>Sutharsan C — From Seeing to Thinking</title>
-<link href="styles.css" rel="stylesheet"/>
+<link href="styles.css?v=9" rel="stylesheet"/>
 </head>
 <body>
-<div class="progress"><span id="progressBar"></span></div>
+
 <nav class="nav">
 <a class="brand" href="#top">SC<span>.</span></a>
 <div class="nav-links">
@@ -19,9 +19,9 @@
 <a href="#recognition">Recognition</a>
 <a href="#work">Work</a>
 </div>
-<div class="nav-actions"><button aria-label="Toggle ambient sound" aria-pressed="false" class="theme-toggle" id="soundToggle" type="button">♫</button><button aria-label="Pause or resume animations" aria-pressed="false" class="theme-toggle" id="motionToggle" type="button">Pause motion</button>
+<div class="nav-actions">
 <button aria-pressed="false" class="theme-toggle" id="themeToggle" type="button">Theme</button>
-<a class="resume-btn" href="resume.pdf" rel="noopener" target="_blank">Resume ↗</a>
+<a class="resume-btn" href="resume.pdf?v=fd1d88720763" rel="noopener" target="_blank">Resume ↗</a>
 </div>
 </nav>
 <header class="hero" id="top">
@@ -31,23 +31,18 @@
 <div class="eyebrow">SUTHARSAN C</div>
 <h1>GenAI Engineer</h1>
 <p class="hero-tag">From seeing to thinking.</p>
-
 <div class="hero-actions">
 <a class="button primary" href="#journey">Start the journey</a>
 <a class="button ghost" href="https://github.com/Sutharsan2662" rel="noopener" target="_blank">GitHub ↗</a>
+<div class="hero-contact"><a href="tel:+919952122643">☎ +91 99521 22643</a><a href="mailto:sudhac2662@gmail.com">✉ sudhac2662@gmail.com</a></div></div>
 </div>
-</div>
-<div class="hero-mini">
 
-<span>SCROLL ↓</span>
-</div>
 </header>
 <main>
 <section class="journey-intro" id="journey">
 <div class="wrap">
 <div class="eyebrow">CAREER JOURNEY</div>
 <h2>A journey from light to language.</h2>
-
 </div>
 </section>
 <section class="pipeline-shell">
@@ -117,8 +112,7 @@
 <div class="wrap tight">
 <div class="eyebrow">TECHNOLOGY STACK</div>
 <div class="section-head compact">
-<h2>Tools in motion.</h2>
-
+<h2>Tools used.</h2>
 </div>
 </div>
 <div class="logo-marquee">
@@ -129,35 +123,195 @@
 </div>
 </section>
 <section class="recognition-section" id="recognition"><div class="wrap"><div class="eyebrow">MILESTONES</div><h2>Recognition <em>&amp; learning.</em></h2><div aria-label="Awards and recognition" class="credential-deck" id="awardDeck"></div><div aria-label="Certifications" class="credential-deck" id="certDeck"></div><noscript>Original award photos and certificates are included in the portfolio files.</noscript></div></section>
-<section class="work-section" id="work">
-<div class="wrap">
-<div class="eyebrow">SELECTED BUILDS</div>
-<div class="section-head">
-<h2>Ideas made real.</h2>
-<p>Three projects across local inference, retrieval and reasoning.</p>
+<section class="work-section" id="work"><div class="wrap"><div class="eyebrow">PROJECT ARCHIVE</div><div class="section-head compact"><h2>Projects, time ordered.</h2><p>Reverse chronological · organised by year, month and date.</p></div><div class="project-timeline"><section class="project-year-block"><div class="year-rail"><span>2026</span></div><div class="year-projects"><div class="month-block"><div class="month-label">December</div><div class="month-cards">
+<article class="timeline-project rect-card theme-ai">
+<div class="project-visual">
+<div class="visual-topline">EverQuint</div>
+<div class="visual-mark">AI</div>
+<div class="visual-sub">PROJECT</div>
 </div>
-<div class="project-grid">
-<article class="project-card">
-<div class="project-mark">01</div>
-<h3>Offline Japanese–English Translation</h3>
-<p>Local-first translation for text, images and documents using privacy-focused model inference.</p>
-<div class="mini-tags"><span>Ollama</span><span>Python</span><span>Docs</span></div>
-<a class="project-link" href="https://github.com/Sutharsan2662/TranslateIQ" rel="noopener" target="_blank">Explore project ↗</a></article>
-<article class="project-card">
-<div class="project-mark">02</div>
-<h3>Document Q&amp;A with RAG</h3>
-<p>Question answering grounded on uploaded documents using retrieval, embeddings and semantic search.</p>
-<div class="mini-tags"><span>RAG</span><span>FAISS</span><span>Streamlit</span></div>
-<a class="project-link" href="https://github.com/Sutharsan2662/rag-qa-cicd" rel="noopener" target="_blank">Explore project ↗</a></article>
-<article class="project-card">
-<div class="project-mark">03</div>
-<h3>Multi-Step Reasoning Agent</h3>
-<p>A Plan–Execute–Verify workflow using local models and structured evaluation.</p>
-<div class="mini-tags"><span>Agents</span><span>Mistral</span><span>Evaluation</span></div>
-<a class="project-link" href="https://github.com/Sutharsan2662/EverQuint/tree/main/task_4" rel="noopener" target="_blank">Explore project ↗</a></article>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">EverQuint</div>
+<div class="meta-tag">GenAI</div>
 </div>
+<div class="project-date">02 Dec<small>Release</small></div>
+<h3>AptitudeIQ — v1.1.0</h3>
+<p>FastAPI and LangGraph aptitude tutor with Groq inference, independent mathematical checks, worked solutions, streamed progress and optional accounts with PostgreSQL activity tracking.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>FastAPI</span><span>LangGraph</span><span>Groq</span><span>SymPy</span><span>PostgreSQL</span><span>Docker</span></div>
+<div class="project-actions"><button class="demo-open" data-demo="agent" type="button">Try interactive preview →</button><a class="project-link live-app" data-hosted="agent" hidden="" rel="noopener noreferrer" target="_blank">Launch live app ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/EverQuint/releases/tag/v1.1.0" rel="noopener noreferrer" target="_blank">Release notes ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/EverQuint/tree/main/task_4" rel="noopener noreferrer" target="_blank">Source ↗</a></div>
 </div>
-</section>
+</article>
+</div></div><div class="month-block"><div class="month-label">November</div><div class="month-cards">
+<article class="timeline-project rect-card theme-rag">
+<div class="project-visual">
+<div class="visual-topline">RAG Q&amp;A</div>
+<div class="visual-mark">RAG</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">RAG Q&amp;A</div>
+<div class="meta-tag">GenAI</div>
+</div>
+<div class="project-date">24 Nov<small>Deployment</small></div>
+<h3>RAG Q&amp;A System</h3>
+<p>Document upload, Qdrant Cloud retrieval, OpenAI answer generation, source attribution, streaming, LangSmith tracing and RAGAS evaluation with Docker, GHCR and Render CI/CD.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>FastAPI</span><span>LangChain</span><span>Qdrant</span><span>OpenAI</span><span>RAGAS</span><span>CI/CD</span></div>
+<div class="project-actions"><button class="demo-open" data-demo="rag" type="button">Try interactive preview →</button><a class="project-link live-app" data-hosted="rag" hidden="" rel="noopener noreferrer" target="_blank">Launch live app ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/rag-qa-cicd/blob/main/README.md" rel="noopener noreferrer" target="_blank">Walkthrough ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/rag-qa-cicd" rel="noopener noreferrer" target="_blank">Source ↗</a></div>
+</div>
+</article>
+</div></div><div class="month-block"><div class="month-label">May</div><div class="month-cards">
+<article class="timeline-project rect-card theme-translate">
+<div class="project-visual">
+<div class="visual-topline">TranslateIQ</div>
+<div class="visual-mark">JP ↔ EN</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">TranslateIQ</div>
+<div class="meta-tag">Local AI</div>
+</div>
+<div class="project-date">May 2026</div>
+<h3>TranslateIQ — Offline Japanese–English Translation</h3>
+<p>Bidirectional offline translation of text, images, scanned PDFs, documents and Excel while preserving structure through local inference and document understanding.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>llama.cpp</span><span>Document processing</span><span>OCR</span><span>Offline inference</span></div>
+<div class="project-actions"><span class="project-overview">Project overview · no public source linked</span></div>
+</div>
+</article>
+</div></div><div class="month-block"><div class="month-cards">
+<article class="timeline-project rect-card theme-fix">
+<div class="project-visual">
+<div class="visual-topline">SRM Technologies</div>
+<div class="visual-mark">C Fix</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">SRM Technologies</div>
+<div class="meta-tag">Engineering AI</div>
+</div>
+<div class="project-date">2026</div>
+<h3>FixGenAI — AI-Powered C Code Remediation</h3>
+<p>Enterprise C code remediation using vLLM and Qwen Coder for QAC and Polyspace warnings, aligned with MISRA, CERT and CWE. Reduced software testers’ effort by 80% (resume-reported).</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>vLLM</span><span>Qwen Coder</span><span>QAC</span><span>Polyspace</span><span>MISRA</span><span>CERT</span><span>CWE</span></div>
+<div class="project-actions"><span class="project-overview">Project overview · no public source linked</span></div>
+</div>
+</article>
+</div></div></div></section><section class="project-year-block"><div class="year-rail"><span>2025</span></div><div class="year-projects"><div class="month-block"><div class="month-label">September</div><div class="month-cards">
+<article class="timeline-project rect-card theme-music">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Mood</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">ML</div>
+</div>
+<div class="project-date">27 Sep<small>Capstone</small></div>
+<h3>Mood-Based Music Recommendation</h3>
+<p>Predicts mood from physiological signals and time of day, then maps the predicted class to music recommendations in a Streamlit interface.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>XGBoost</span><span>Pandas</span><span>Streamlit</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/Project_6/Final%20Project.pptx" rel="noopener" target="_blank">Presentation ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/Project_6" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article>
+<article class="timeline-project rect-card theme-solar">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Solar</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">Computer Vision</div>
+</div>
+<div class="project-date">15 Sep<small>Capstone</small></div>
+<h3>Faulty Solar Panel Classification</h3>
+<p>Six-class solar panel image classification using pretrained ResNet18, PyTorch, transfer learning and validation tracking.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>PyTorch</span><span>ResNet18</span><span>Transfer learning</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/Projec_5/%F0%9F%8C%9E%20Faulty%20Solar%20Panel%20Classification%20using%20ResNet18.pdf" rel="noopener" target="_blank">Project report ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/Projec_5" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article>
+
+</div></div><div class="month-block"><div class="month-label">August</div><div class="month-cards"><article class="timeline-project rect-card theme-tour">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Tour</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">ML</div>
+</div>
+<div class="project-date">30 Aug<small>Capstone</small></div>
+<h3>Tourism Experience Analysis</h3>
+<p>Predicts tourist ratings and satisfaction and recommends attractions through an interactive Streamlit application.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>Regression</span><span>Classification</span><span>Recommendation</span><span>Streamlit</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/Project_4/Tourism%20Experience%20Analysis.pdf" rel="noopener" target="_blank">Project report ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/Project_4" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article></div></div><div class="month-block"><div class="month-label">July</div><div class="month-cards">
+<article class="timeline-project rect-card theme-agri">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Agri</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">ML</div>
+</div>
+<div class="project-date">17 Jul<small>Capstone</small></div>
+<h3>Agricultural Production Prediction</h3>
+<p>Forecasts crop production from FAOSTAT data using XGBoost and Gradient Boosting, with feature engineering and an interactive prediction UI.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>XGBoost</span><span>Gradient Boosting</span><span>FAOSTAT</span><span>Streamlit</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/Project_3/Crop%20production%20insights.pdf" rel="noopener" target="_blank">Project report ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/Project_3" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article>
+</div></div><div class="month-block"><div class="month-label">June</div><div class="month-cards">
+<article class="timeline-project rect-card theme-bird">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Bird</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">Analytics</div>
+</div>
+<div class="project-date">17 Jun<small>Capstone</small></div>
+<h3>Bird Species Observation Analysis</h3>
+<p>Comparative forest and grassland bird monitoring dashboards exploring observer trends, environmental conditions, activity, diversity and conservation implications.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>Power BI</span><span>Python</span><span>EDA</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/Project_2/Bird%20Monitoring%20Dashboard%20Analysis.pdf" rel="noopener" target="_blank">Dashboard report ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/Project_2" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article>
+</div></div><div class="month-block"><div class="month-label">May</div><div class="month-cards">
+<article class="timeline-project rect-card theme-tennis">
+<div class="project-visual">
+<div class="visual-topline">Capstone Projects</div>
+<div class="visual-mark">Tennis</div>
+<div class="visual-sub">PROJECT</div>
+</div>
+<div class="project-content">
+<div class="project-top">
+<div class="meta-brand">Capstone Projects</div>
+<div class="meta-tag">Analytics</div>
+</div>
+<div class="project-date">17 May<small>Capstone</small></div>
+<h3>Tennis Game Analytics</h3>
+<p>Transforms SportRadar API data into CSV datasets, SQL queries and interactive Streamlit dashboards for tennis analysis.</p>
+<div class="mini-tags project-tools"><span class="tools-label">Tools used</span><span>Python</span><span>SportRadar API</span><span>SQL</span><span>Streamlit</span></div>
+<div class="project-actions"><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/blob/main/project_1/Project_workflow_tennis_data.pdf" rel="noopener" target="_blank">Project workflow ↗</a><a class="project-link" href="https://github.com/Sutharsan2662/Capstone-projects-/tree/main/project_1" rel="noopener" target="_blank">Source ↗</a></div>
+</div>
+</article>
+</div></div></div></section></div><div class="work-note">Project dates reflect recorded releases, repository updates or project milestones. Interactive previews run in the browser.</div></div></section>
 <section class="closing">
 <div class="wrap tight">
 <div class="eyebrow">NEXT CHAPTER</div>
@@ -165,7 +319,7 @@
 <p>Now building toward multimodal systems that connect vision, language and reasoning.</p>
 <div class="hero-actions">
 <a class="button primary" href="https://www.linkedin.com/in/sutharsan-c-004aaa219/" rel="noopener" target="_blank">LinkedIn ↗</a>
-<a class="button ghost" href="resume.pdf" rel="noopener" target="_blank">Resume ↗</a>
+<a class="button ghost" href="resume.pdf?v=fd1d88720763" rel="noopener" target="_blank">Resume ↗</a>
 </div>
 </div>
 </section>
@@ -175,6 +329,6 @@
 <span>Built with curiosity</span>
 <span>© <span id="year"></span> Sutharsan C</span>
 </footer>
-<script defer="" src="script.js"></script>
-<audio id="ambient" loop="" preload="none" src="assets/ambient.wav"></audio><dialog aria-label="Credential preview" id="credentialViewer"><div class="viewer-top"><strong id="viewerTitle"></strong><button aria-label="Close preview" id="viewerClose" type="button">×</button></div><img alt="" id="viewerImage"/><a id="viewerLink" rel="noopener" target="_blank">Open original ↗</a></dialog></body>
+<script defer="" src="script.js?v=9"></script>
+<dialog aria-label="Credential preview" id="credentialViewer"><div class="viewer-top"><strong id="viewerTitle"></strong><button aria-label="Close preview" id="viewerClose" type="button">×</button></div><img alt="" id="viewerImage"/><a id="viewerLink" rel="noopener" target="_blank">Open original ↗</a></dialog><dialog aria-labelledby="demoTitle" id="projectDemo"><div class="demo-header"><h3 id="demoTitle">Project preview</h3><button aria-label="Close project preview" class="demo-close" type="button">×</button></div><div id="demoContent"></div></dialog><script defer="" src="demos.js?v=9"></script></body>
 </html>

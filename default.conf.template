@@ -6,6 +6,7 @@ server {
   gzip_types text/css application/javascript application/json image/svg+xml;
   location / { try_files $uri $uri/ =404; }
   location = /assets.json { add_header Cache-Control "no-cache"; }
+  location = /resume.pdf { add_header Cache-Control "no-cache"; }
   location ~* \.(jpg|jpeg|png|webp|gif|avif|svg|pdf|wav|mp3)$ {
     expires 7d;
     add_header Cache-Control "public";

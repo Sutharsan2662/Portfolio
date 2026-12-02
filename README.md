@@ -1,35 +1,53 @@
-# Sutharsan C — Cinematic Portfolio V5
+# Sutharsan C — Cinematic Portfolio V9
 
-## Preview locally (Windows / uv)
+## Local preview (Windows / uv)
 
-Open the extracted project root in VS Code. With your existing Python environment activated:
+Copy the contents into your existing repository. Keep `.git` and your local virtual environment.
 
 ```bash
-python tools/generate_assets.py
-python -m http.server 8080
+uv run python tools/generate_assets.py
+uv run python -m http.server 8080
 ```
 
-Or use `uv run python` for both commands. Open http://localhost:8080 and refresh with Ctrl+F5.
+Open http://localhost:8080 and refresh with Ctrl+F5.
 
-## What changed
+## Project archive
 
-- Two layered, rotating credential decks with active photo/certificate, title, issuer/details, next/previous, pause and original-file links. The decks pause off-screen, on hover or keyboard focus, and respect reduced motion.
-- Six original SVG character states: camera, physics book, sensor, calibration display, coding laptop and AI network. Scroll and chapter buttons update both the character and the gold path.
-- The opaque, compact sticky timeline measures its own height plus the nav height when positioning a selected chapter, so chapter text is not placed behind the timeline.
-- Minimal hero copy, seamless portrait fade, compact technology pills, project repository links and light/dark mode. Optional original ambient sound remains off by default.
+Ten projects grouped by year, month and day, latest first. Six Capstone entries use the latest observed folder commits; RAG uses its Render deployment workflow update (2026-11-24) and AptitudeIQ its v1.1.0 release (2026-12-02). Dates are milestones, not asserted completion dates. FixGenAI is displayed with its year only (2026). TranslateIQ is dated May 2026 and shown as a project overview.
 
-## Updating assets
+The interactive previews are browser-only: keyword retrieval for RAG and deterministic work-rate computation for AptitudeIQ. They do not run the original LLM backends. Set verified public HTTPS app URLs in the `hosted` object at the beginning of `demos.js` to enable live-app links. Secure the RAG collection deletion endpoint, visitor isolation and usage limits before exposing it publicly.
 
-Keep `photos/Profile.jpg` as the portrait. Add awards to `awards/` (existing non-profile photos in `photos/` are also included). Add new certificates as images or PDF files in `certifications/` (lowercase). Run `python tools/generate_assets.py` again after adding files. Current original PDFs and their pre-generated thumbnails are included; new PDF thumbnails are generated if Poppler's `pdftoppm` is installed, otherwise the certificate remains a clickable document card. Docker installs Poppler and generates thumbnails and the manifest during build.
+## Contact and resume
 
-## Existing deployment
+The hero includes click-to-call and mailto links. The supplied `resume.pdf` is preserved byte-for-byte. Resume links carry a version query; update it when replacing the PDF (e.g. `resume.pdf?v=20261203`). Nginx requires revalidation for the resume. Export Word resumes to PDF before replacing it.
 
-Copy the files into your existing repository, preserving `.git`, your local virtual environment, and any newer personal assets. The GitHub Actions workflow is unchanged. The Dockerfile now includes the photos in the manifest generation stage and copies generated certificate previews to nginx. Review the website locally before pushing to `main`.
+## Assets and motion
+
+Original profile, art, animated characters, themes, technology marquees and layered recognition decks remain. Global music and pause-motion controls and audio playback are removed; reduced-motion preferences and individual deck pause controls remain. The unused audio asset stays in the archive. AIML/Guvi courses are excluded from the generated credential manifest. Add photos to `awards/` or non-profile images to `photos/`; certificates go in lowercase `certifications/`. Regenerate locally after changes; Docker runs the generator automatically.
+
+## Deploy
+
+The original GitHub Actions workflow is unchanged. The Dockerfile additionally copies `demos.js`.
+
+```bash
+docker build -t portfolio-v9 .
+docker run --rm -p 8080:80 portfolio-v9
+```
+
+After local review, commit and push to main. Check both Actions and Render.
 
 ```bash
 git add .
-git commit -m "Improve journey navigation and rotating credential stacks"
+git status
+git commit -m "Add chronological project archive and update portfolio contact"
 git push origin main
 ```
 
-The existing GHCR and Render deploy-hook pipeline still applies. No Vercel migration is required. Browser rendering and live Docker/Render deployment have not been verified in this revision; JavaScript syntax, local asset references, manifest records, original-file integrity and archive integrity were checked. The character is a stylized illustration, not a realistic portrait. The sample screenshot was used only as a layout reference; its awards and photos are not included.
+
+## V8 updates
+- TranslateIQ is placed under May 2026.
+- Project archive uses rectangular showcase cards grouped by year and month.
+- Tools section heading is now 'Tools used'.
+
+## V9 corrections
+Removed duplicated project markup; exactly ten unique cards remain. Restored RAG and AptitudeIQ interactive preview controls, corrected the August group, and removed the page-level reading progress bar and hero scroll label. The animated career pipeline remains unchanged.

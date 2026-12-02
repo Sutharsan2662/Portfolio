@@ -20,7 +20,6 @@ KNOWN = {
  'coursera python crash course': ('Crash Course on Python', 'Google · Coursera · March 2022'),
  'extra mile award econ': ('Extra Mile Award — e-con Systems', 'Recognition for excellence at work'),
  'imaging club member of the year 2025': ('Imaging Club Member of the Year 2025', 'e-con Systems'),
- 'iitm aiml course': ('IITM AIML Course', '2025'),
 }
 def url(path): return quote(path.relative_to(ROOT).as_posix(), safe='/')
 def norm(s): return ' '.join(s.replace('_',' ').replace('-',' ').casefold().split())
@@ -46,13 +45,14 @@ def collect(folders, allow_pdf=False, exclude_profile=False):
             if not p.is_file() or p.suffix.lower() not in (EXT | ({'.pdf'} if allow_pdf else set())):continue
             if exclude_profile and p.stem.casefold()=='profile':continue
             key=norm(p.stem)
+            if allow_pdf and ('aiml' in key or 'ai ml course' in key or 'guvi' in key):continue
             if key in seen:continue
             seen.add(key);result.append(item(p))
     return result
 awards=collect(['awards','photos'],exclude_profile=True)
 # All known awards without photos remain visible as text-only credentials.
 certifications=collect(['certifications','Certifications'],allow_pdf=True)
-for items,missing in [(awards,[('Extra Mile Award — e-con Systems','Recognition for excellence at work'),('Imaging Club Member of the Year 2025','e-con Systems')]),(certifications,[('IITM AIML Course','2025')])]:
+for items,missing in [(awards,[('Extra Mile Award — e-con Systems','Recognition for excellence at work'),('Imaging Club Member of the Year 2025','e-con Systems')])]:
     for title,subtitle in missing:
         if not any(norm(x['title'])==norm(title) or norm(title) in norm(x['title']) for x in items):items.append({'title':title,'subtitle':subtitle,'type':'text'})
 manifest={'awards':awards,'certifications':certifications}
